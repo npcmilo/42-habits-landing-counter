@@ -1,0 +1,14 @@
+# Node
+node_modules
+
+# Remix build outputs
+/build
+/.cache
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Vite
+vite.config.ts.timestamp-*
