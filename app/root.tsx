@@ -10,6 +10,7 @@ import {
 import "./tailwind.css";
 import "@fontsource-variable/inter";
 import { useMemo } from "react";
+import { ConvexProvider, ConvexReactClient } from "convex/react";
 
 export const meta: MetaFunction = () => ([
   { charSet: "utf-8" },
@@ -20,6 +21,17 @@ export const meta: MetaFunction = () => ([
 export const links: LinksFunction = () => [];
 
 export default function App() {
+  const convexUrl = (import.meta.env.VITE_CONVEX_URL as string | undefined) ?? "";
+  const isBrowser = typeof document !== "undefined";
+  const convex = useMemo(() => {
+    if (!isBrowser) return null;
+    if (!/^https?:\/\//.test(convexUrl)) return null;
+    try {
+      return new ConvexReactClient(convexUrl);
+    } catch {
+      return null;
+    }
+  }, [isBrowser, convexUrl]);
   return (
     <html lang="en">
       <head>
@@ -27,10 +39,15 @@ export default function App() {
         <Links />
       </head>
       <body>
-        <Outlet />
+        {convex ? (
+          <ConvexProvider client={convex}>
+            <Outlet />
+          </ConvexProvider>
+        ) : (
+          <Outlet />
+        )}
         <ScrollRestoration />
         <Scripts />
-        <LiveReload />
       </body>
     </html>
   );

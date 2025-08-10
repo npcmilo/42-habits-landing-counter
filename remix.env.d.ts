@@ -3,6 +3,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_CONVEX_URL?: string;
+  readonly VITE_CONVEX_COUNT_QUERY?: string;
 }
 
 interface ImportMeta {
